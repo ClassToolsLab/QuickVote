@@ -1,0 +1,8 @@
+{
+    "Uuid": "7ce58e6a-019d-47d0-932f-fef3f8e8dbf1",
+    "Name": "QuickVote",
+    "Version": "1.0.0",
+    "Author": "ClassToolsLab",
+    "Homepage": "https://github.com/ClassToolsLab/QuickVote",
+    "Desc": "Poll creation, ballot collection and result statistics"
+}

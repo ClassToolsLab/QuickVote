@@ -1,0 +1,17 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/vote">
+        <file>icons/app.png</file>
+        <file>icons/app_24.png</file>
+        <file>icons/app_48.png</file>
+        <file>icons/app_96.png</file>
+        <file>icons/app_512.png</file>
+        <file>icons/manage.svg</file>
+        <file>icons/results.svg</file>
+        <file>icons/settings.svg</file>
+        <file>icons/vote.svg</file>
+    </qresource>
+    <qresource prefix="/fonts">
+        <file alias="JhengJiSong-Regular.otf">fonts/JhengJiSong-Regular.otf</file>
+    </qresource>
+</RCC>
