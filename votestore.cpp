@@ -70,17 +70,6 @@ constexpr auto kBallotAt = "At";
 
 constexpr auto kLastVoter = "LastVoter";
 
-// 旧版 votes.json 中的设置字段，仅用于迁移到 WConfig。
-namespace legacy {
-constexpr auto kDefaultAnonymous = "DefaultAnonymous";
-constexpr auto kDefaultMulti = "DefaultMulti";
-constexpr auto kDefaultLiveResults = "DefaultLiveResults";
-constexpr auto kRememberVoter = "RememberVoter";
-constexpr auto kInstantVote = "InstantVote";
-constexpr auto kCountDisplay = "CountDisplay";
-constexpr auto kOptionLayout = "OptionLayout";
-} // namespace legacy
-
 // WConfig 模板的键与选项文本。
 constexpr auto kKeyDefaultAnonymous = "defaultAnonymous";
 constexpr auto kKeyDefaultMulti = "defaultMulti";
@@ -414,42 +403,6 @@ void VoteStore::writeSettingsToConfig() {
                                optionLayoutText(settings.optionLayout));
 }
 
-void VoteStore::migrateLegacySettings(const QJsonObject &legacy) {
-    if (!m_settingsConfig)
-        return;
-    m_settingsConfig->setValue(
-        QString::fromLatin1(kKeyDefaultAnonymous),
-        legacy.value(QString::fromLatin1(legacy::kDefaultAnonymous))
-            .toBool(true));
-    m_settingsConfig->setValue(
-        QString::fromLatin1(kKeyDefaultMulti),
-        legacy.value(QString::fromLatin1(legacy::kDefaultMulti))
-            .toBool(false));
-    m_settingsConfig->setValue(
-        QString::fromLatin1(kKeyDefaultLiveResults),
-        legacy.value(QString::fromLatin1(legacy::kDefaultLiveResults))
-            .toBool(true));
-    m_settingsConfig->setValue(
-        QString::fromLatin1(kKeyRememberVoter),
-        legacy.value(QString::fromLatin1(legacy::kRememberVoter))
-            .toBool(true));
-    m_settingsConfig->setValue(
-        QString::fromLatin1(kKeyInstantVote),
-        legacy.value(QString::fromLatin1(legacy::kInstantVote))
-            .toBool(false));
-    const int display =
-        legacy.value(QString::fromLatin1(legacy::kCountDisplay)).toInt(0);
-    m_settingsConfig->setValue(
-        QString::fromLatin1(kKeyCountDisplay),
-        countDisplayText(static_cast<VoteSettings::CountDisplay>(display)));
-    const int layout =
-        legacy.value(QString::fromLatin1(legacy::kOptionLayout)).toInt(0);
-    m_settingsConfig->setValue(
-        QString::fromLatin1(kKeyOptionLayout),
-        optionLayoutText(static_cast<VoteSettings::OptionLayout>(layout)));
-    m_settingsConfig->save();
-}
-
 const VotePoll *VoteStore::pollById(const QString &id) const {
     for (const VotePoll &poll : m_polls) {
         if (poll.id == id)
@@ -697,7 +650,6 @@ bool VoteStore::load() {
     m_settings = VoteSettings();
 
     bool loaded = false;
-    QJsonObject legacySettings;
     QFile file(filePath());
     if (file.open(QIODevice::ReadOnly)) {
         const QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
@@ -717,17 +669,12 @@ bool VoteStore::load() {
                 root.value(QString::fromLatin1(kSettings)).toObject();
             m_settings.lastVoter =
                 storedSettings.value(QString::fromLatin1(kLastVoter)).toString();
-            legacySettings = storedSettings;
 
             m_currentPollId =
                 root.value(QString::fromLatin1(kCurrentPollId)).toString();
             loaded = true;
         }
     }
-
-    // settings.json 尚未生成时，把旧版 Settings 中的设置一次性迁移过来。
-    if (!QFileInfo::exists(settingsFilePath()) && !legacySettings.isEmpty())
-        migrateLegacySettings(legacySettings);
 
     applySettingsFromConfig();
 

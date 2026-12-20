@@ -4,5 +4,5 @@
     "Version": "1.0.0",
     "Author": "ClassToolsLab",
     "Homepage": "https://github.com/ClassToolsLab/QuickVote",
-    "Desc": "Poll creation, ballot collection and result statistics"
+    "Desc": "课堂投票，支持单选/多选、匿名与结果统计"
 }

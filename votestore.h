@@ -150,8 +150,6 @@ private:
     void applySettingsFromConfig();
     /// 把 m_settings 的字段写回 WConfig（不负责 save）。
     void writeSettingsToConfig();
-    /// 旧版 votes.json 的 Settings 一次性迁移到 WConfig。
-    void migrateLegacySettings(const QJsonObject &legacy);
     QString settingsFilePath() const;
     bool load();
     bool save();
